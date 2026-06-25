@@ -12,9 +12,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.reviewforandroidapp.R
 import com.example.reviewforandroidapp.data.model.Store
 import com.example.reviewforandroidapp.ui.theme.AppDarkText
 import com.example.reviewforandroidapp.ui.theme.AppEmerald
@@ -53,14 +55,14 @@ fun SponsoredStoreCard(store: Store, onClick: () -> Unit) {
                     color = AppDarkText
                 )
                 Text(
-                    text = "توصيل اقتصادي متاح • سعر مغري",
+                    text = stringResource(R.string.economy_delivery),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.Gray
                 )
             }
 
             Text(
-                text = "${store.deliveryFee} ش",
+                text = "${store.deliveryFee} ${stringResource(R.string.currency)}",
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 color = AppEmerald
             )

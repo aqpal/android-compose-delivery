@@ -8,9 +8,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.reviewforandroidapp.R
 import com.example.reviewforandroidapp.data.model.MenuItem
 import com.example.reviewforandroidapp.ui.theme.AppDarkText
 import com.example.reviewforandroidapp.ui.theme.AppEmerald
@@ -32,7 +34,7 @@ fun CartCheckoutScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(text = "مراجعة وتأكيد الطلب", fontWeight = FontWeight.Bold) },
+                title = { Text(text = stringResource(R.string.review_order_title), fontWeight = FontWeight.Bold) },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
             )
         },
@@ -56,18 +58,18 @@ fun CartCheckoutScreen(
                     cartItems.forEach { (item, qty) ->
                         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                             Text(text = "$qty x ${item.name}", color = AppDarkText)
-                            Text(text = "${item.price * qty} ش", color = Color.Gray)
+                            Text(text = "${item.price * qty} ${stringResource(R.string.currency)}", color = Color.Gray)
                         }
                     }
                 }
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(text = "ملاحظات إضافية أو غرض مخصص للسائق:", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Text(text = stringResource(R.string.order_notes), fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 OutlinedTextField(
                     value = customNotes,
                     onValueChange = { customNotes = it },
-                    placeholder = { Text("مثال: يرجى إحضار علبة دواء من الصيدلية المجاورة، أو بدون بصل في الوجبات...") },
+                    placeholder = { Text(stringResource(R.string.order_notes_hint)) },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 3,
                     shape = RoundedCornerShape(12.dp),
@@ -76,11 +78,11 @@ fun CartCheckoutScreen(
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(text = "اكتب عنوان التوصيل بالتفصيل:", fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                Text(text = stringResource(R.string.address_label), fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 OutlinedTextField(
                     value = addressText,
                     onValueChange = { addressText = it },
-                    placeholder = { Text("مثال: حي الرمال، الشارع العام، الطابق الثالث، شقة 7، خلف مسجد الإيمان") },
+                    placeholder = { Text(stringResource(R.string.address_hint)) },
                     modifier = Modifier.fillMaxWidth(),
                     minLines = 2,
                     shape = RoundedCornerShape(12.dp),
@@ -95,17 +97,17 @@ fun CartCheckoutScreen(
             ) {
                 Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text(text = "مجموع المواد:")
-                        Text(text = "$itemsTotalPrice ش")
+                        Text(text = stringResource(R.string.items_total))
+                        Text(text = "$itemsTotalPrice ${stringResource(R.string.currency)}")
                     }
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text(text = "رسوم التوصيل المغري:")
-                        Text(text = "$deliveryFee ش", color = AppEmerald, fontWeight = FontWeight.Bold)
+                        Text(text = stringResource(R.string.delivery_fee))
+                        Text(text = "$deliveryFee ${stringResource(R.string.currency)}", color = AppEmerald, fontWeight = FontWeight.Bold)
                     }
                     HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-                        Text(text = "المجموع الكلي الفعلي:", fontWeight = FontWeight.Bold, fontSize = 18.sp)
-                        Text(text = "$finalTotalPrice ش", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = AppEmerald)
+                        Text(text = stringResource(R.string.total_price), fontWeight = FontWeight.Bold, fontSize = 18.sp)
+                        Text(text = "$finalTotalPrice ${stringResource(R.string.currency)}", fontWeight = FontWeight.Bold, fontSize = 18.sp, color = AppEmerald)
                     }
                 }
             }
@@ -119,7 +121,7 @@ fun CartCheckoutScreen(
                     .fillMaxWidth()
                     .height(54.dp)
             ) {
-                Text(text = "تأكيد الطلب وإرساله لأقرب سائق", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                Text(text = stringResource(R.string.confirm_order_btn), fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
         }
     }

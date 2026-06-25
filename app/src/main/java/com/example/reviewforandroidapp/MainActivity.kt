@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.reviewforandroidapp.navigation.AppNavigation
@@ -41,17 +42,17 @@ fun MainDeliveryApplication() {
     val currentRoute = navBackStackEntry?.destination?.route
 
     val appBarTitle = when {
-        currentRoute == Routes.AUTH -> "تسجيل الدخول"
-        currentRoute == Routes.HOME -> "الرئيسية"
+        currentRoute == Routes.AUTH -> stringResource(R.string.login_title)
+        currentRoute == Routes.HOME -> stringResource(R.string.home_title)
         currentRoute?.startsWith("category") == true -> {
-            navBackStackEntry?.arguments?.getString("categoryName") ?: "التصنيفات"
+            navBackStackEntry?.arguments?.getString("categoryName") ?: stringResource(R.string.categories_title)
         }
         currentRoute?.startsWith("menu") == true -> {
-            navBackStackEntry?.arguments?.getString("storeName") ?: "قائمة المتجر"
+            navBackStackEntry?.arguments?.getString("storeName") ?: stringResource(R.string.menu_title)
         }
-        currentRoute?.startsWith("cart") == true -> "مراجعة وتأكيد الطلب"
-        currentRoute == Routes.TRACKING -> "تتبع الطلب اللحظي"
-        else -> "مرحباً"
+        currentRoute?.startsWith("cart") == true -> stringResource(R.string.review_order_title)
+        currentRoute == Routes.TRACKING -> stringResource(R.string.tracking_title)
+        else -> stringResource(R.string.welcome)
     }
 
     val showBackButton = currentRoute != Routes.AUTH && currentRoute != Routes.HOME
@@ -74,7 +75,7 @@ fun MainDeliveryApplication() {
                             }) {
                                 Icon(
                                     imageVector = Icons.AutoMirrored.Filled.ArrowBack,
-                                    contentDescription = "رجوع"
+                                    contentDescription = stringResource(R.string.back)
                                 )
                             }
                         }

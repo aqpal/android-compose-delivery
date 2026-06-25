@@ -14,9 +14,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.reviewforandroidapp.R
 import com.example.reviewforandroidapp.data.model.OrderStatus
 import com.example.reviewforandroidapp.ui.components.TrackingStepper
 import com.example.reviewforandroidapp.ui.theme.AppCallGreen
@@ -48,13 +50,13 @@ fun OrderTrackingScreen(
                 horizontalAlignment = Alignment.Start
             ) {
                 Text(
-                    text = "حالة طلبك الحالية",
+                    text = stringResource(R.string.order_status_title),
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold,
                     color = AppDarkText
                 )
                 Text(
-                    text = "يتم تحديث الحالة لحظياً بناءً على حركة السائق",
+                    text = stringResource(R.string.order_status_subtitle),
                     fontSize = 14.sp,
                     color = Color.Gray,
                     modifier = Modifier.padding(top = 4.dp)
@@ -97,13 +99,13 @@ fun OrderTrackingScreen(
 
                         Column(modifier = Modifier.weight(1f)) {
                             Text(
-                                text = "الكابتن: $driverName",
+                                text = stringResource(R.string.driver_label, driverName),
                                 fontSize = 18.sp,
                                 fontWeight = FontWeight.Bold,
                                 color = AppDarkText
                             )
                             Text(
-                                text = "المركبة: $driverVehicle",
+                                text = stringResource(R.string.vehicle_label, driverVehicle),
                                 fontSize = 14.sp,
                                 color = Color.Gray
                             )
@@ -125,12 +127,12 @@ fun OrderTrackingScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Call,
-                            contentDescription = "اتصال",
+                            contentDescription = stringResource(R.string.call_driver),
                             tint = Color.White
                         )
                         Spacer(modifier = Modifier.width(8.dp))
                         Text(
-                            text = "اتصل بالسائق الآن لشرح العنوان",
+                            text = stringResource(R.string.call_driver),
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             color = Color.White

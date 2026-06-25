@@ -8,9 +8,11 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.reviewforandroidapp.R
 import com.example.reviewforandroidapp.data.model.MenuItem
 import com.example.reviewforandroidapp.ui.components.MenuItemCard
 import com.example.reviewforandroidapp.ui.theme.AppEmerald
@@ -50,7 +52,7 @@ fun StoreMenuScreen(
                             .padding(16.dp)
                             .height(50.dp)
                     ) {
-                        Text(text = "عرض السلة ($totalItemsInCart عناصر)", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+                        Text(text = stringResource(R.string.view_cart_btn, totalItemsInCart), fontSize = 16.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }

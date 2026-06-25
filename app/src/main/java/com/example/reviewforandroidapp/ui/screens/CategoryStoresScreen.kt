@@ -9,8 +9,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.example.reviewforandroidapp.R
 import com.example.reviewforandroidapp.data.model.Store
 import com.example.reviewforandroidapp.ui.components.CategoryStoreCard
 import com.example.reviewforandroidapp.ui.components.CustomOrderPlaceholder
@@ -31,7 +33,10 @@ fun CategoryStoresScreen(
                 title = { Text(text = categoryTitle, fontWeight = FontWeight.Bold) },
                 navigationIcon = {
                     IconButton(onClick = onBackClick) {
-                        Icon(imageVector = Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "رجوع")
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = stringResource(R.string.back)
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(containerColor = Color.White)
@@ -39,7 +44,7 @@ fun CategoryStoresScreen(
         },
         containerColor = AppLightGray
     ) { paddingValues ->
-        if (categoryTitle == "طلبات أخرى") {
+        if (categoryTitle == "طلبات أخرى" || categoryTitle == stringResource(R.string.other_orders)) {
             CustomOrderPlaceholder(
                 modifier = Modifier.padding(paddingValues),
                 onCustomOrderClick = onCustomOrderClick

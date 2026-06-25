@@ -10,11 +10,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.reviewforandroidapp.R
 import com.example.reviewforandroidapp.data.model.AuthMode
 import com.example.reviewforandroidapp.data.model.AuthStep
 import com.example.reviewforandroidapp.ui.theme.AppDarkText
@@ -60,7 +62,7 @@ fun AuthenticationMainScreen(
                             otpCode = otpCode,
                             onOtpChange = { otpCode = it },
                             onVerifyClick = {
-                                val finalName = if (authMode == AuthMode.SIGN_UP) fullName else "مستخدم سابق"
+                                val finalName = if (authMode == AuthMode.SIGN_UP) fullName else "User"
                                 onAuthSuccess("user_id_12345", finalName)
                             },
                             onBackClick = { currentStep = AuthStep.INPUT_FORM }
@@ -88,14 +90,14 @@ fun AuthInputForm(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Text(
-            text = if (authMode == AuthMode.SIGN_UP) "انشاء حساب " else "تسجيل الدخول",
+            text = if (authMode == AuthMode.SIGN_UP) stringResource(R.string.auth_signup) else stringResource(R.string.auth_login),
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
             color = AppDarkText
         )
 
         Text(
-            text = "مرحباً بك في منصة التوصيل المرنة، يرجى إدخال البيانات المطلوبة للمتابعة.",
+            text = stringResource(R.string.auth_welcome_msg),
             fontSize = 14.sp,
             color = Color.Gray
         )
@@ -116,7 +118,7 @@ fun AuthInputForm(
                 shape = RoundedCornerShape(6.dp),
                 modifier = Modifier.weight(1f)
             ) {
-                Text("إنشاء حساب", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.auth_signup), fontWeight = FontWeight.Bold)
             }
 
             Button(
@@ -129,7 +131,7 @@ fun AuthInputForm(
                 shape = RoundedCornerShape(6.dp),
                 modifier = Modifier.weight(1f)
             ) {
-                Text("تسجيل دخول", fontWeight = FontWeight.Bold)
+                Text(stringResource(R.string.auth_login), fontWeight = FontWeight.Bold)
             }
         }
 
@@ -139,8 +141,8 @@ fun AuthInputForm(
             OutlinedTextField(
                 value = fullName,
                 onValueChange = onNameChange,
-                label = { Text("الاسم الكامل") },
-                placeholder = { Text("مثال: محمد أحمد") },
+                label = { Text(stringResource(R.string.full_name_label)) },
+                placeholder = { Text(stringResource(R.string.full_name_hint)) },
                 singleLine = true,
                 shape = RoundedCornerShape(12.dp),
                 modifier = Modifier.fillMaxWidth(),
@@ -151,8 +153,8 @@ fun AuthInputForm(
         OutlinedTextField(
             value = phoneNumber,
             onValueChange = onPhoneChange,
-            label = { Text("رقم الهاتف") },
-            placeholder = { Text("05xxxxxxxx") },
+            label = { Text(stringResource(R.string.phone_label)) },
+            placeholder = { Text(stringResource(R.string.phone_hint)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Phone),
             singleLine = true,
             shape = RoundedCornerShape(12.dp),
@@ -175,7 +177,7 @@ fun AuthInputForm(
                 .fillMaxWidth()
                 .height(52.dp)
         ) {
-            Text(text = "التالي (إرسال رمز التحقق)", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text(text = stringResource(R.string.next_btn), fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
     }
 }
@@ -192,16 +194,16 @@ fun VerifyOtpStep(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        Text(text = "تأكيد الرمز ", fontSize = 24.sp, fontWeight = FontWeight.Bold, color = AppDarkText)
-        Text(text = "يرجى إدخال رمز التحقق المرسل إلى هاتفك لإتمام العملية والدخول للتطبيق.", fontSize = 14.sp, color = Color.Gray)
+        Text(text = stringResource(R.string.otp_verify_title), fontSize = 24.sp, fontWeight = FontWeight.Bold, color = AppDarkText)
+        Text(text = stringResource(R.string.otp_verify_msg), fontSize = 14.sp, color = Color.Gray)
 
         Spacer(modifier = Modifier.height(16.dp))
 
         OutlinedTextField(
             value = otpCode,
             onValueChange = onOtpChange,
-            label = { Text("رمز التحقق (OTP)") },
-            placeholder = { Text("XXXX") },
+            label = { Text(stringResource(R.string.otp_label)) },
+            placeholder = { Text(stringResource(R.string.otp_hint)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             singleLine = true,
             textStyle = MaterialTheme.typography.bodyLarge.copy(textAlign = TextAlign.Center, letterSpacing = 8.sp),
@@ -219,11 +221,11 @@ fun VerifyOtpStep(
                 .fillMaxWidth()
                 .height(52.dp)
         ) {
-            Text(text = "تأكيد وتفعيل الحساب", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text(text = stringResource(R.string.otp_confirm_btn), fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
 
         TextButton(onClick = onBackClick) {
-            Text(text = "رجوع لتعديل البيانات", color = Color.Gray)
+            Text(text = stringResource(R.string.back_to_edit), color = Color.Gray)
         }
     }
 }

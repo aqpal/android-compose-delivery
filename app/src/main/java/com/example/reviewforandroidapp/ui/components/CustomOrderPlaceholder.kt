@@ -9,10 +9,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.reviewforandroidapp.R
 import com.example.reviewforandroidapp.ui.theme.AppDarkText
 import com.example.reviewforandroidapp.ui.theme.AppEmerald
 
@@ -31,14 +33,14 @@ fun CustomOrderPlaceholder(modifier: Modifier = Modifier, onCustomOrderClick: ()
             modifier = Modifier.padding(bottom = 16.dp)
         )
         Text(
-            text = "خدمة التوصيل الحر والخاص",
+            text = stringResource(R.string.custom_order_title),
             fontSize = 20.sp,
             fontWeight = FontWeight.Bold,
             color = AppDarkText,
             textAlign = TextAlign.Center
         )
         Text(
-            text = "هل لديك غرض مخصص، طرد تريد نقله، أو طلب من مكان غير مدرج في القائمة؟ نحن في الخدمة وبأقل تكلفة.",
+            text = stringResource(R.string.custom_order_desc),
             fontSize = 14.sp,
             color = Color.Gray,
             textAlign = TextAlign.Center,
@@ -53,7 +55,7 @@ fun CustomOrderPlaceholder(modifier: Modifier = Modifier, onCustomOrderClick: ()
                 .padding(top = 16.dp)
                 .height(50.dp)
         ) {
-            Text(text = "اكتب تفاصيل طلبك الآن", fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Text(text = stringResource(R.string.custom_order_btn), fontSize = 16.sp, fontWeight = FontWeight.Bold)
         }
     }
 }

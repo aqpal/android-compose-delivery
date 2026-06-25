@@ -8,9 +8,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.reviewforandroidapp.R
 import com.example.reviewforandroidapp.data.model.OrderStatus
 import com.example.reviewforandroidapp.ui.theme.AppDarkText
 import com.example.reviewforandroidapp.ui.theme.AppEmerald
@@ -19,10 +21,10 @@ import com.example.reviewforandroidapp.ui.theme.AppInactiveGray
 @Composable
 fun TrackingStepper(currentStatus: OrderStatus) {
     val statuses = listOf(
-        OrderStatus.ACCEPTED to "تم قبول الطلب وجاري التكليف",
-        OrderStatus.PURCHASING to "السائق في المتجر يقوم بالشراء الآن",
-        OrderStatus.IN_TRANSIT to "السائق استلم الطلب وهو في الطريق إليك",
-        OrderStatus.DELIVERED to "تم تسليم الطلب بنجاح"
+        OrderStatus.ACCEPTED to stringResource(R.string.status_accepted),
+        OrderStatus.PURCHASING to stringResource(R.string.status_purchasing),
+        OrderStatus.IN_TRANSIT to stringResource(R.string.status_in_transit),
+        OrderStatus.DELIVERED to stringResource(R.string.status_delivered)
     )
 
     Column {

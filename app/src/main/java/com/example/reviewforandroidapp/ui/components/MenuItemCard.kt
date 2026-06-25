@@ -11,10 +11,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.reviewforandroidapp.R
 import com.example.reviewforandroidapp.data.model.MenuItem
 import com.example.reviewforandroidapp.ui.theme.AppDarkText
 import com.example.reviewforandroidapp.ui.theme.AppEmerald
@@ -68,7 +70,7 @@ fun MenuItemCard(
                     )
                 }
                 Text(
-                    text = "${item.price} د.أ",
+                    text = "${item.price} ${stringResource(R.string.currency_jo)}",
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold,
                     color = AppEmerald,
@@ -83,7 +85,7 @@ fun MenuItemCard(
                     shape = RoundedCornerShape(8.dp),
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
                 ) {
-                    Text(text = "إضافة", fontWeight = FontWeight.Bold)
+                    Text(text = stringResource(R.string.add), fontWeight = FontWeight.Bold)
                 }
             } else {
                 Column(

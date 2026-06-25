@@ -12,9 +12,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.reviewforandroidapp.R
 import com.example.reviewforandroidapp.data.model.Store
 import com.example.reviewforandroidapp.ui.theme.AppDarkText
 import com.example.reviewforandroidapp.ui.theme.AppEmerald
@@ -52,14 +54,14 @@ fun CategoryStoreCard(store: Store, onClick: () -> Unit) {
                     color = AppDarkText
                 )
                 Text(
-                    text = "سعر توصيل مغري ومناسب جداً",
+                    text = stringResource(R.string.good_delivery_price),
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.Gray
                 )
             }
 
             Text(
-                text = "${store.deliveryFee} د.أ",
+                text = "${store.deliveryFee} ${stringResource(R.string.currency_jo)}",
                 style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
                 color = AppEmerald
             )
